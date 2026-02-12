@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildUp - מערכת שיפור ארגוני לחברות בנייה</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-hard-hat"></i>
+                <span>BuildUp</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                <i class="fas fa-th-large"></i>
+                <span>דשבורד</span>
+            </a>
+            <a href="#safety" class="nav-item" data-page="safety">
+                <i class="fas fa-shield-alt"></i>
+                <span>בטיחות</span>
+            </a>
+            <a href="#hr" class="nav-item" data-page="hr">
+                <i class="fas fa-users"></i>
+                <span>כ"א ומשוב</span>
+            </a>
+            <a href="#processes" class="nav-item" data-page="processes">
+                <i class="fas fa-cogs"></i>
+                <span>ייעול תהליכים</span>
+            </a>
+            <a href="#knowledge" class="nav-item" data-page="knowledge">
+                <i class="fas fa-book-open"></i>
+                <span>ניהול ידע</span>
+            </a>
+            <a href="#performance" class="nav-item" data-page="performance">
+                <i class="fas fa-chart-line"></i>
+                <span>ביצועים ו-KPI</span>
+            </a>
+            <a href="#okr" class="nav-item" data-page="okr">
+                <i class="fas fa-bullseye"></i>
+                <span>OKR ויעדים</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#settings" class="nav-item" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>הגדרות</span>
+            </a>
+            <div class="user-info">
+                <div class="user-avatar">מנ</div>
+                <div class="user-details">
+                    <span class="user-name">מנהל ראשי</span>
+                    <span class="user-role">אדמין</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-right">
+                <button class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="חיפוש..." id="globalSearch">
+                </div>
+            </div>
+            <div class="header-left">
+                <button class="header-btn notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">5</span>
+                </button>
+                <button class="header-btn" id="fullscreenBtn">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">
+                <h3>התראות</h3>
+                <button class="mark-all-read">סמן הכל כנקרא</button>
+            </div>
+            <div class="notification-list">
+                <div class="notification-item unread">
+                    <div class="notification-icon danger"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="notification-content">
+                        <p>דיווח מפגע חדש באתר רמת גן</p>
+                        <span class="notification-time">לפני 5 דקות</span>
+                    </div>
+                </div>
+                <div class="notification-item unread">
+                    <div class="notification-icon success"><i class="fas fa-check-circle"></i></div>
+                    <div class="notification-content">
+                        <p>סקר שביעות רצון הושלם - אתר תל אביב</p>
+                        <span class="notification-time">לפני 20 דקות</span>
+                    </div>
+                </div>
+                <div class="notification-item unread">
+                    <div class="notification-icon warning"><i class="fas fa-clock"></i></div>
+                    <div class="notification-content">
+                        <p>אבן דרך "יציקת קומה 5" באיחור של 3 ימים</p>
+                        <span class="notification-time">לפני שעה</span>
+                    </div>
+                </div>
+                <div class="notification-item unread">
+                    <div class="notification-icon info"><i class="fas fa-lightbulb"></i></div>
+                    <div class="notification-content">
+                        <p>הצעת ייעול חדשה מיוסי כהן</p>
+                        <span class="notification-time">לפני 2 שעות</span>
+                    </div>
+                </div>
+                <div class="notification-item unread">
+                    <div class="notification-icon danger"><i class="fas fa-user-minus"></i></div>
+                    <div class="notification-content">
+                        <p>שיעור תחלופה חודשי עלה ל-8.5%</p>
+                        <span class="notification-time">לפני 3 שעות</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+
+            <!-- ============= DASHBOARD PAGE ============= -->
+            <section class="page active" id="page-dashboard">
+                <div class="page-header">
+                    <h1>דשבורד ראשי</h1>
+                    <div class="page-actions">
+                        <select class="filter-select" id="siteFilter">
+                            <option value="all">כל האתרים</option>
+                            <option value="tlv">אתר תל אביב - מגדל A</option>
+                            <option value="rmg">אתר רמת גן - פארק עסקים</option>
+                            <option value="hrs">אתר הרצליה - מגורים</option>
+                            <option value="jrs">אתר ירושלים - משרדים</option>
+                        </select>
+                        <button class="btn btn-primary" id="exportDashboard">
+                            <i class="fas fa-download"></i> ייצוא דו"ח
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-building"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="4">0</span>
+                            <span class="stat-label">פרויקטים פעילים</span>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> +1 מהחודש שעבר
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-hard-hat"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="347">0</span>
+                            <span class="stat-label">עובדים פעילים</span>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> +12 מהחודש שעבר
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-shield-alt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="94">0</span>
+                            <span class="stat-label">ציון בטיחות</span>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> +3 נקודות
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-smile"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="78">0</span>
+                            <span class="stat-label">שביעות רצון (%)</span>
+                        </div>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> -2% מהחודש שעבר
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>סטטוס פרויקטים</h3>
+                            <select class="filter-select small">
+                                <option>חודש נוכחי</option>
+                                <option>רבעון</option>
+                                <option>שנה</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="projectsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>מגמת בטיחות</h3>
+                            <select class="filter-select small">
+                                <option>6 חודשים</option>
+                                <option>שנה</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="safetyTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second Row -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>שביעות רצון לפי אתר</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="satisfactionChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>התראות אחרונות</h3>
+                            <a href="#" class="see-all">ראה הכל</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert-list">
+                                <div class="alert-item danger">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <div>
+                                        <strong>מפגע בטיחותי</strong>
+                                        <p>פיגום לא יציב - אתר רמת גן, קומה 7</p>
+                                        <span class="alert-time">לפני 5 דקות</span>
+                                    </div>
+                                </div>
+                                <div class="alert-item warning">
+                                    <i class="fas fa-clock"></i>
+                                    <div>
+                                        <strong>עיכוב בלוח זמנים</strong>
+                                        <p>אתר ירושלים - יציקה באיחור של 3 ימים</p>
+                                        <span class="alert-time">לפני שעה</span>
+                                    </div>
+                                </div>
+                                <div class="alert-item info">
+                                    <i class="fas fa-info-circle"></i>
+                                    <div>
+                                        <strong>סקר הושלם</strong>
+                                        <p>סקר שביעות רצון Q4 - אתר תל אביב</p>
+                                        <span class="alert-time">לפני 2 שעות</span>
+                                    </div>
+                                </div>
+                                <div class="alert-item success">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>
+                                        <strong>יעד הושג</strong>
+                                        <p>אתר הרצליה - השלמת שלד 100%</p>
+                                        <span class="alert-time">היום, 09:30</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>סיכום פרויקטים</h3>
+                        <button class="btn btn-outline btn-sm">
+                            <i class="fas fa-plus"></i> הוסף פרויקט
+                        </button>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>שם הפרויקט</th>
+                                    <th>מנהל אתר</th>
+                                    <th>התקדמות</th>
+                                    <th>עובדים</th>
+                                    <th>בטיחות</th>
+                                    <th>סטטוס</th>
+                                    <th>פעולות</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>מגדל A - תל אביב</strong></td>
+                                    <td>דוד לוי</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 72%"></div>
+                                            <span>72%</span>
+                                        </div>
+                                    </td>
+                                    <td>124</td>
+                                    <td><span class="badge-status green">96</span></td>
+                                    <td><span class="status-badge on-track">בזמן</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn" title="ערוך"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>פארק עסקים - רמת גן</strong></td>
+                                    <td>משה כהן</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 45%"></div>
+                                            <span>45%</span>
+                                        </div>
+                                    </td>
+                                    <td>98</td>
+                                    <td><span class="badge-status orange">82</span></td>
+                                    <td><span class="status-badge delayed">באיחור</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn" title="ערוך"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>מגורים - הרצליה</strong></td>
+                                    <td>שרה אברהם</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 91%"></div>
+                                            <span>91%</span>
+                                        </div>
+                                    </td>
+                                    <td>67</td>
+                                    <td><span class="badge-status green">98</span></td>
+                                    <td><span class="status-badge on-track">בזמן</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn" title="ערוך"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>בניין משרדים - ירושלים</strong></td>
+                                    <td>יעקב רחמים</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 28%"></div>
+                                            <span>28%</span>
+                                        </div>
+                                    </td>
+                                    <td>58</td>
+                                    <td><span class="badge-status green">91</span></td>
+                                    <td><span class="status-badge on-track">בזמן</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn" title="ערוך"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============= SAFETY PAGE ============= -->
+            <section class="page" id="page-safety">
+                <div class="page-header">
+                    <h1>מודול בטיחות</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-danger" id="reportIncidentBtn">
+                            <i class="fas fa-exclamation-triangle"></i> דווח על מפגע
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Safety Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-shield-alt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="94">0</span>
+                            <span class="stat-label">ציון בטיחות כולל</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="3">0</span>
+                            <span class="stat-label">מפגעים פתוחים</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-clipboard-check"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="156">0</span>
+                            <span class="stat-label">ימים ללא תאונה</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="12">0</span>
+                            <span class="stat-label">ביקורות החודש</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Charts -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>ציון בטיחות לפי אתר</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="safetySiteChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>סוגי מפגעים</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="incidentTypesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Incidents Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>מפגעים ותקלות</h3>
+                        <div class="table-filters">
+                            <select class="filter-select small">
+                                <option>כל הסטטוסים</option>
+                                <option>פתוח</option>
+                                <option>בטיפול</option>
+                                <option>סגור</option>
+                            </select>
+                            <select class="filter-select small">
+                                <option>כל האתרים</option>
+                                <option>תל אביב</option>
+                                <option>רמת גן</option>
+                                <option>הרצליה</option>
+                                <option>ירושלים</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>תיאור</th>
+                                    <th>אתר</th>
+                                    <th>חומרה</th>
+                                    <th>מדווח</th>
+                                    <th>תאריך</th>
+                                    <th>סטטוס</th>
+                                    <th>פעולות</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1042</td>
+                                    <td>פיגום לא יציב בקומה 7</td>
+                                    <td>רמת גן</td>
+                                    <td><span class="severity high">גבוהה</span></td>
+                                    <td>אבי מזרחי</td>
+                                    <td>12/02/2026</td>
+                                    <td><span class="status-badge open">פתוח</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn" title="טפל"><i class="fas fa-wrench"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1041</td>
+                                    <td>חוסר בציוד מגן אישי</td>
+                                    <td>ירושלים</td>
+                                    <td><span class="severity medium">בינונית</span></td>
+                                    <td>יוסי כהן</td>
+                                    <td>11/02/2026</td>
+                                    <td><span class="status-badge in-progress">בטיפול</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn" title="טפל"><i class="fas fa-wrench"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1040</td>
+                                    <td>רצפה רטובה ליד מעלית</td>
+                                    <td>תל אביב</td>
+                                    <td><span class="severity low">נמוכה</span></td>
+                                    <td>מרים לוי</td>
+                                    <td>10/02/2026</td>
+                                    <td><span class="status-badge open">פתוח</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                        <button class="icon-btn" title="טפל"><i class="fas fa-wrench"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1039</td>
+                                    <td>כבל חשמל חשוף</td>
+                                    <td>רמת גן</td>
+                                    <td><span class="severity high">גבוהה</span></td>
+                                    <td>דני אלון</td>
+                                    <td>09/02/2026</td>
+                                    <td><span class="status-badge closed">סגור</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>1038</td>
+                                    <td>חוסר שילוט אזהרה</td>
+                                    <td>הרצליה</td>
+                                    <td><span class="severity medium">בינונית</span></td>
+                                    <td>רונית שמש</td>
+                                    <td>08/02/2026</td>
+                                    <td><span class="status-badge closed">סגור</span></td>
+                                    <td>
+                                        <button class="icon-btn" title="צפה"><i class="fas fa-eye"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Safety Checklist -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>רשימת ביקורת בטיחות - ביקורת שבועית</h3>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus"></i> ביקורת חדשה
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    בדיקת פיגומים ומעקות
+                                </label>
+                                <span class="checklist-status done">בוצע</span>
+                            </div>
+                            <div class="checklist-item">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" checked>
+                                    <span class="checkmark"></span>
+                                    בדיקת ציוד מגן אישי
+                                </label>
+                                <span class="checklist-status done">בוצע</span>
+                            </div>
+                            <div class="checklist-item">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox">
+                                    <span class="checkmark"></span>
+                                    בדיקת מערכות חשמל
+                                </label>
+                                <span class="checklist-status pending">ממתין</span>
+                            </div>
+                            <div class="checklist-item">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox">
+                                    <span class="checkmark"></span>
+                                    בדיקת שילוט וסימון
+                                </label>
+                                <span class="checklist-status pending">ממתין</span>
+                            </div>
+                            <div class="checklist-item">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox">
+                                    <span class="checkmark"></span>
+                                    בדיקת מנוף ועגורן
+                                </label>
+                                <span class="checklist-status pending">ממתין</span>
+                            </div>
+                            <div class="checklist-item">
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox">
+                                    <span class="checkmark"></span>
+                                    בדיקת מעברים ודרכי מילוט
+                                </label>
+                                <span class="checklist-status pending">ממתין</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============= HR PAGE ============= -->
+            <section class="page" id="page-hr">
+                <div class="page-header">
+                    <h1>כ"א ומשוב עובדים</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" id="newSurveyBtn">
+                            <i class="fas fa-poll"></i> סקר חדש
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-user-plus"></i> הוסף עובד
+                        </button>
+                    </div>
+                </div>
+
+                <!-- HR Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="347">0</span>
+                            <span class="stat-label">סה"כ עובדים</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-smile"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="78">0</span>
+                            <span class="stat-label">שביעות רצון (%)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fas fa-user-minus"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="6.2">0</span>
+                            <span class="stat-label">תחלופה חודשית (%)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-poll"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="89">0</span>
+                            <span class="stat-label">השתתפות בסקרים (%)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HR Charts -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>מגמת שביעות רצון</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="satisfactionTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>תחלופת עובדים</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="turnoverChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Survey Results -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>תוצאות סקר אחרון</h3>
+                        <span class="card-subtitle">סקר Q4 2025 | 308 משיבים מתוך 347</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="survey-results">
+                            <div class="survey-item">
+                                <div class="survey-question">שביעות רצון מתנאי העבודה</div>
+                                <div class="survey-bar-container">
+                                    <div class="survey-bar" style="width: 82%">82%</div>
+                                </div>
+                            </div>
+                            <div class="survey-item">
+                                <div class="survey-question">תחושת ביטחון באתר</div>
+                                <div class="survey-bar-container">
+                                    <div class="survey-bar" style="width: 91%">91%</div>
+                                </div>
+                            </div>
+                            <div class="survey-item">
+                                <div class="survey-question">יחס מנהלים ישירים</div>
+                                <div class="survey-bar-container">
+                                    <div class="survey-bar" style="width: 75%">75%</div>
+                                </div>
+                            </div>
+                            <div class="survey-item">
+                                <div class="survey-question">תקשורת ארגונית</div>
+                                <div class="survey-bar-container">
+                                    <div class="survey-bar" style="width: 64%">64%</div>
+                                </div>
+                            </div>
+                            <div class="survey-item">
+                                <div class="survey-question">אפשרויות קידום</div>
+                                <div class="survey-bar-container">
+                                    <div class="survey-bar" style="width: 58%">58%</div>
+                                </div>
+                            </div>
+                            <div class="survey-item">
+                                <div class="survey-question">שכר והטבות</div>
+                                <div class="survey-bar-container">
+                                    <div class="survey-bar" style="width: 69%">69%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anonymous Feedback -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>משוב אנונימי אחרון</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="feedback-list">
+                            <div class="feedback-item">
+                                <div class="feedback-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                                </div>
+                                <p>"תנאי העבודה השתפרו מאוד בחודשים האחרונים, אבל עדיין חסרות מלתחות מסודרות באתר רמת גן"</p>
+                                <span class="feedback-meta">אתר רמת גן | לפני 2 ימים</span>
+                            </div>
+                            <div class="feedback-item">
+                                <div class="feedback-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                                </div>
+                                <p>"המנהל הישיר מעולה, אבל ההנהלה הבכירה לא מגיעה מספיק לאתר ולא שומעת את העובדים"</p>
+                                <span class="feedback-meta">אתר תל אביב | לפני 3 ימים</span>
+                            </div>
+                            <div class="feedback-item">
+                                <div class="feedback-rating">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p>"יום הגיבוש שהיה בשבוע שעבר היה מצוין! ממש חיזק את הצוות. רוצים עוד!"</p>
+                                <span class="feedback-meta">אתר הרצליה | לפני 5 ימים</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Directory -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>ספר עובדים</h3>
+                        <div class="search-inline">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="חפש עובד...">
+                        </div>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>שם</th>
+                                    <th>תפקיד</th>
+                                    <th>אתר</th>
+                                    <th>וותק</th>
+                                    <th>שביעות רצון</th>
+                                    <th>פעולות</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <div class="emp-avatar blue">דל</div>
+                                            <span>דוד לוי</span>
+                                        </div>
+                                    </td>
+                                    <td>מנהל אתר</td>
+                                    <td>תל אביב</td>
+                                    <td>8 שנים</td>
+                                    <td><span class="badge-status green">92</span></td>
+                                    <td><button class="icon-btn"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <div class="emp-avatar green">מכ</div>
+                                            <span>משה כהן</span>
+                                        </div>
+                                    </td>
+                                    <td>מנהל אתר</td>
+                                    <td>רמת גן</td>
+                                    <td>5 שנים</td>
+                                    <td><span class="badge-status green">85</span></td>
+                                    <td><button class="icon-btn"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <div class="emp-avatar purple">שא</div>
+                                            <span>שרה אברהם</span>
+                                        </div>
+                                    </td>
+                                    <td>מנהלת אתר</td>
+                                    <td>הרצליה</td>
+                                    <td>3 שנים</td>
+                                    <td><span class="badge-status green">88</span></td>
+                                    <td><button class="icon-btn"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <div class="emp-avatar orange">יר</div>
+                                            <span>יעקב רחמים</span>
+                                        </div>
+                                    </td>
+                                    <td>מנהל אתר</td>
+                                    <td>ירושלים</td>
+                                    <td>6 שנים</td>
+                                    <td><span class="badge-status orange">71</span></td>
+                                    <td><button class="icon-btn"><i class="fas fa-eye"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============= PROCESSES PAGE ============= -->
+            <section class="page" id="page-processes">
+                <div class="page-header">
+                    <h1>ייעול תהליכים</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" id="newSuggestionBtn">
+                            <i class="fas fa-lightbulb"></i> הצעת שיפור חדשה
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Process Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-lightbulb"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="47">0</span>
+                            <span class="stat-label">הצעות שיפור</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-check-double"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="31">0</span>
+                            <span class="stat-label">הצעות שיושמו</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-shekel-sign"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="285">0</span>
+                            <span class="stat-label">חיסכון (אלפי ש"ח)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-trophy"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-number" data-count="12">0</span>
+                            <span class="stat-label">עובדים מצטיינים</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanban Board -->
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <div class="kanban-header new">
+                            <h3>הצעות חדשות</h3>
+                            <span class="kanban-count">3</span>
+                        </div>
+                        <div class="kanban-cards">
+                            <div class="kanban-card">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-priority high">דחוף</span>
+                                    <span class="kanban-date">12/02</span>
+                                </div>
+                                <h4>שימוש בדרונים לצילום התקדמות</h4>
+                                <p>במקום לשלוח עובדים לצלם כל קומה, דרון יכול לעשות סקר שבועי</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small blue">אמ</div>
+                                        <span>אבי מזרחי</span>
+                                    </div>
+                                    <span class="kanban-votes"><i class="fas fa-thumbs-up"></i> 14</span>
+                                </div>
+                            </div>
+                            <div class="kanban-card">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-priority medium">בינוני</span>
+                                    <span class="kanban-date">10/02</span>
+                                </div>
+                                <h4>אפליקציה לדיווח שעות</h4>
+                                <p>במקום טפסים ידניים, אפליקציה שתאפשר דיווח מהנייד</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small green">יכ</div>
+                                        <span>יוסי כהן</span>
+                                    </div>
+                                    <span class="kanban-votes"><i class="fas fa-thumbs-up"></i> 8</span>
+                                </div>
+                            </div>
+                            <div class="kanban-card">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-priority low">נמוך</span>
+                                    <span class="kanban-date">08/02</span>
+                                </div>
+                                <h4>שיפור תאורה באזורי אחסון</h4>
+                                <p>החלפה ל-LED חסכוני ותאורה חזקה יותר</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small purple">רש</div>
+                                        <span>רונית שמש</span>
+                                    </div>
+                                    <span class="kanban-votes"><i class="fas fa-thumbs-up"></i> 5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-header review">
+                            <h3>בבדיקה</h3>
+                            <span class="kanban-count">2</span>
+                        </div>
+                        <div class="kanban-cards">
+                            <div class="kanban-card">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-priority high">דחוף</span>
+                                    <span class="kanban-date">05/02</span>
+                                </div>
+                                <h4>הזמנת חומרים דיגיטלית</h4>
+                                <p>מערכת אונליין להזמנת חומרי בנייה ישירות מספקים</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small orange">דל</div>
+                                        <span>דוד לוי</span>
+                                    </div>
+                                    <span class="kanban-votes"><i class="fas fa-thumbs-up"></i> 22</span>
+                                </div>
+                            </div>
+                            <div class="kanban-card">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-priority medium">בינוני</span>
+                                    <span class="kanban-date">03/02</span>
+                                </div>
+                                <h4>מערכת ניהול קבלני משנה</h4>
+                                <p>דירוג ומעקב אחר ביצועי קבלני משנה</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small green">שא</div>
+                                        <span>שרה אברהם</span>
+                                    </div>
+                                    <span class="kanban-votes"><i class="fas fa-thumbs-up"></i> 18</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-header progress">
+                            <h3>ביישום</h3>
+                            <span class="kanban-count">2</span>
+                        </div>
+                        <div class="kanban-cards">
+                            <div class="kanban-card">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-priority high">דחוף</span>
+                                    <span class="kanban-date">28/01</span>
+                                </div>
+                                <h4>ווקי-טוקי דיגיטלי</h4>
+                                <p>אפליקציית Push-to-Talk במקום מכשירים פיזיים</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small blue">מכ</div>
+                                        <span>משה כהן</span>
+                                    </div>
+                                    <span class="kanban-votes"><i class="fas fa-thumbs-up"></i> 31</span>
+                                </div>
+                            </div>
+                            <div class="kanban-card">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-priority medium">בינוני</span>
+                                    <span class="kanban-date">20/01</span>
+                                </div>
+                                <h4>QR קוד לציוד</h4>
+                                <p>סריקת QR לזיהוי ומעקב אחרי ציוד כבד</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small purple">יר</div>
+                                        <span>יעקב רחמים</span>
+                                    </div>
+                                    <span class="kanban-votes"><i class="fas fa-thumbs-up"></i> 25</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="kanban-header done">
+                            <h3>הושלם</h3>
+                            <span class="kanban-count">2</span>
+                        </div>
+                        <div class="kanban-cards">
+                            <div class="kanban-card completed">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-savings"><i class="fas fa-shekel-sign"></i> 45K</span>
+                                    <span class="kanban-date">15/01</span>
+                                </div>
+                                <h4>אוטומציה של דוחות יומיים</h4>
+                                <p>דוח יומי אוטומטי נשלח בבוקר לכל מנהל</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small green">דל</div>
+                                        <span>דוד לוי</span>
+                                    </div>
+                                    <span class="kanban-roi">ROI: 320%</span>
+                                </div>
+                            </div>
+                            <div class="kanban-card completed">
+                                <div class="kanban-card-header">
+                                    <span class="kanban-savings"><i class="fas fa-shekel-sign"></i> 120K</span>
+                                    <span class="kanban-date">01/01</span>
+                                </div>
+                                <h4>מעבר לבטון מוכן מספק חדש</h4>
+                                <p>חיסכון של 15% בעלויות בטון + אספקה מהירה יותר</p>
+                                <div class="kanban-footer">
+                                    <div class="kanban-author">
+                                        <div class="emp-avatar small orange">מכ</div>
+                                        <span>משה כהן</span>
+                                    </div>
+                                    <span class="kanban-roi">ROI: 450%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>לוח מצטיינים - הצעות שיפור</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="leaderboard">
+                            <div class="leader-item gold">
+                                <span class="leader-rank">1</span>
+                                <div class="emp-avatar blue">דל</div>
+                                <div class="leader-info">
+                                    <strong>דוד לוי</strong>
+                                    <span>8 הצעות | 5 יושמו</span>
+                                </div>
+                                <div class="leader-points">
+                                    <i class="fas fa-star"></i> 850 נק'
+                                </div>
+                            </div>
+                            <div class="leader-item silver">
+                                <span class="leader-rank">2</span>
+                                <div class="emp-avatar green">מכ</div>
+                                <div class="leader-info">
+                                    <strong>משה כהן</strong>
+                                    <span>6 הצעות | 4 יושמו</span>
+                                </div>
+                                <div class="leader-points">
+                                    <i class="fas fa-star"></i> 720 נק'
+                                </div>
+                            </div>
+                            <div class="leader-item bronze">
+                                <span class="leader-rank">3</span>
+                                <div class="emp-avatar purple">שא</div>
+                                <div class="leader-info">
+                                    <strong>שרה אברהם</strong>
+                                    <span>5 הצעות | 3 יושמו</span>
+                                </div>
+                                <div class="leader-points">
+                                    <i class="fas fa-star"></i> 580 נק'
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============= KNOWLEDGE PAGE ============= -->
+            <section class="page" id="page-knowledge">
+                <div class="page-header">
+                    <h1>ניהול ידע ארגוני</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> מסמך חדש
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Knowledge Search -->
+                <div class="knowledge-search">
+                    <div class="search-large">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="חפש נהלים, מסמכים, הדרכות..." id="knowledgeSearch">
+                    </div>
+                    <div class="search-tags">
+                        <span class="tag active">הכל</span>
+                        <span class="tag">נהלים</span>
+                        <span class="tag">הדרכות</span>
+                        <span class="tag">טפסים</span>
+                        <span class="tag">לקחים</span>
+                        <span class="tag">מפרטים</span>
+                    </div>
+                </div>
+
+                <!-- Knowledge Categories -->
+                <div class="knowledge-grid">
+                    <div class="knowledge-card">
+                        <div class="knowledge-icon blue"><i class="fas fa-file-contract"></i></div>
+                        <h3>נהלי עבודה</h3>
+                        <p>נהלים ותקנות לעבודה באתרי בנייה</p>
+                        <span class="knowledge-count">24 מסמכים</span>
+                        <div class="knowledge-items">
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> נוהל עבודה בגובה</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> נוהל חפירות ותעלות</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> נוהל עבודה עם מנוף</a>
+                            <a href="#" class="knowledge-link see-more">ראה עוד...</a>
+                        </div>
+                    </div>
+                    <div class="knowledge-card">
+                        <div class="knowledge-icon green"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>הדרכות ולימודים</h3>
+                        <p>חומרי הדרכה וסרטוני הכשרה</p>
+                        <span class="knowledge-count">18 פריטים</span>
+                        <div class="knowledge-items">
+                            <a href="#" class="knowledge-link"><i class="fas fa-video"></i> הדרכת בטיחות - עובדים חדשים</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-video"></i> הפעלת עגורן צריח</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-powerpoint"></i> מבוא לקריאת שרטוטים</a>
+                            <a href="#" class="knowledge-link see-more">ראה עוד...</a>
+                        </div>
+                    </div>
+                    <div class="knowledge-card">
+                        <div class="knowledge-icon orange"><i class="fas fa-clipboard-list"></i></div>
+                        <h3>טפסים ותבניות</h3>
+                        <p>טפסים סטנדרטיים ותבניות לשימוש</p>
+                        <span class="knowledge-count">15 טפסים</span>
+                        <div class="knowledge-items">
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-excel"></i> טופס דיווח יומי</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-excel"></i> רשימת ביקורת בטיחות</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-word"></i> דוח תקלה/מפגע</a>
+                            <a href="#" class="knowledge-link see-more">ראה עוד...</a>
+                        </div>
+                    </div>
+                    <div class="knowledge-card">
+                        <div class="knowledge-icon purple"><i class="fas fa-lightbulb"></i></div>
+                        <h3>לקחים מפרויקטים</h3>
+                        <p>תובנות ולקחים שנלמדו מפרויקטים</p>
+                        <span class="knowledge-count">32 לקחים</span>
+                        <div class="knowledge-items">
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-alt"></i> לקחים - מגדל רשפון</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-alt"></i> לקחים - שכונת נווה צדק</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-alt"></i> לקחים - פארק תעשייה מודיעין</a>
+                            <a href="#" class="knowledge-link see-more">ראה עוד...</a>
+                        </div>
+                    </div>
+                    <div class="knowledge-card">
+                        <div class="knowledge-icon red"><i class="fas fa-tools"></i></div>
+                        <h3>מפרטים טכניים</h3>
+                        <p>מפרטים של חומרים וציוד</p>
+                        <span class="knowledge-count">41 מפרטים</span>
+                        <div class="knowledge-items">
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> מפרט בטון B30</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> מפרט ברזל זיון</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> מפרט איטום גגות</a>
+                            <a href="#" class="knowledge-link see-more">ראה עוד...</a>
+                        </div>
+                    </div>
+                    <div class="knowledge-card">
+                        <div class="knowledge-icon teal"><i class="fas fa-gavel"></i></div>
+                        <h3>רגולציה ותקנות</h3>
+                        <p>חוקים, תקנות ותקנים רלוונטיים</p>
+                        <span class="knowledge-count">19 מסמכים</span>
+                        <div class="knowledge-items">
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> תקנות הבטיחות בעבודה</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> תקן ישראלי 412</a>
+                            <a href="#" class="knowledge-link"><i class="fas fa-file-pdf"></i> חוק התכנון והבנייה</a>
+                            <a href="#" class="knowledge-link see-more">ראה עוד...</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============= PERFORMANCE PAGE ============= -->
+            <section class="page" id="page-performance">
+                <div class="page-header">
+                    <h1>ביצועים ו-KPI</h1>
+                    <div class="page-actions">
+                        <select class="filter-select" id="perfSiteFilter">
+                            <option value="all">כל האתרים</option>
+                            <option value="tlv">תל אביב</option>
+                            <option value="rmg">רמת גן</option>
+                            <option value="hrs">הרצליה</option>
+                            <option value="jrs">ירושלים</option>
+                        </select>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i> ייצוא דו"ח
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">עמידה בלו"ז</span>
+                            <span class="kpi-target">יעד: 90%</span>
+                        </div>
+                        <div class="kpi-value">87%</div>
+                        <div class="kpi-gauge">
+                            <div class="gauge-fill" style="width: 87%"></div>
+                        </div>
+                        <div class="kpi-trend warning">
+                            <i class="fas fa-arrow-down"></i> 3% מתחת ליעד
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">עמידה בתקציב</span>
+                            <span class="kpi-target">יעד: 95%</span>
+                        </div>
+                        <div class="kpi-value">92%</div>
+                        <div class="kpi-gauge">
+                            <div class="gauge-fill" style="width: 92%"></div>
+                        </div>
+                        <div class="kpi-trend warning">
+                            <i class="fas fa-arrow-down"></i> 3% מתחת ליעד
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">איכות ביצוע</span>
+                            <span class="kpi-target">יעד: 85%</span>
+                        </div>
+                        <div class="kpi-value">91%</div>
+                        <div class="kpi-gauge">
+                            <div class="gauge-fill success" style="width: 91%"></div>
+                        </div>
+                        <div class="kpi-trend success">
+                            <i class="fas fa-arrow-up"></i> 6% מעל היעד
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <span class="kpi-title">פרודוקטיביות</span>
+                            <span class="kpi-target">יעד: 80%</span>
+                        </div>
+                        <div class="kpi-value">83%</div>
+                        <div class="kpi-gauge">
+                            <div class="gauge-fill success" style="width: 83%"></div>
+                        </div>
+                        <div class="kpi-trend success">
+                            <i class="fas fa-arrow-up"></i> 3% מעל היעד
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Charts -->
+                <div class="charts-grid">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>השוואת ביצועים בין אתרים</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="siteComparisonChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h3>מגמת פרודוקטיביות</h3>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="productivityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Site Comparison Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>טבלת השוואה מפורטת</h3>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>אתר</th>
+                                    <th>לו"ז</th>
+                                    <th>תקציב</th>
+                                    <th>איכות</th>
+                                    <th>בטיחות</th>
+                                    <th>שביעות רצון</th>
+                                    <th>ציון כולל</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>תל אביב</strong></td>
+                                    <td><span class="badge-status green">95%</span></td>
+                                    <td><span class="badge-status green">94%</span></td>
+                                    <td><span class="badge-status green">93%</span></td>
+                                    <td><span class="badge-status green">96</span></td>
+                                    <td><span class="badge-status green">85%</span></td>
+                                    <td><span class="badge-status green">92.6</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>הרצליה</strong></td>
+                                    <td><span class="badge-status green">92%</span></td>
+                                    <td><span class="badge-status green">96%</span></td>
+                                    <td><span class="badge-status green">90%</span></td>
+                                    <td><span class="badge-status green">98</span></td>
+                                    <td><span class="badge-status green">82%</span></td>
+                                    <td><span class="badge-status green">91.6</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ירושלים</strong></td>
+                                    <td><span class="badge-status orange">82%</span></td>
+                                    <td><span class="badge-status green">90%</span></td>
+                                    <td><span class="badge-status green">89%</span></td>
+                                    <td><span class="badge-status green">91</span></td>
+                                    <td><span class="badge-status orange">74%</span></td>
+                                    <td><span class="badge-status orange">85.2</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>רמת גן</strong></td>
+                                    <td><span class="badge-status red">75%</span></td>
+                                    <td><span class="badge-status orange">85%</span></td>
+                                    <td><span class="badge-status green">88%</span></td>
+                                    <td><span class="badge-status orange">82</span></td>
+                                    <td><span class="badge-status orange">71%</span></td>
+                                    <td><span class="badge-status orange">80.2</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============= OKR PAGE ============= -->
+            <section class="page" id="page-okr">
+                <div class="page-header">
+                    <h1>OKR ויעדים</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> יעד חדש
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quarter Selector -->
+                <div class="quarter-tabs">
+                    <button class="quarter-tab">Q1 2026</button>
+                    <button class="quarter-tab active">Q4 2025</button>
+                    <button class="quarter-tab">Q3 2025</button>
+                    <button class="quarter-tab">Q2 2025</button>
+                </div>
+
+                <!-- Company OKRs -->
+                <div class="okr-section">
+                    <div class="okr-level-header">
+                        <i class="fas fa-building"></i>
+                        <h2>יעדים ברמת חברה</h2>
+                    </div>
+
+                    <div class="okr-card">
+                        <div class="okr-objective">
+                            <div class="okr-obj-header">
+                                <h3>O1: שיפור ביצועי הבנייה והפחתת עיכובים</h3>
+                                <span class="okr-progress-badge">72%</span>
+                            </div>
+                            <div class="okr-key-results">
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR1: הפחתת עיכובים ב-30%</span>
+                                        <span class="okr-kr-value">25/30%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill green" style="width: 83%"></div>
+                                    </div>
+                                </div>
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR2: עמידה ב-95% מאבני הדרך</span>
+                                        <span class="okr-kr-value">87/95%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill orange" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR3: חיסכון של 10% בעלויות בנייה</span>
+                                        <span class="okr-kr-value">4/10%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill red" style="width: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="okr-card">
+                        <div class="okr-objective">
+                            <div class="okr-obj-header">
+                                <h3>O2: הפיכת החברה למובילה בבטיחות</h3>
+                                <span class="okr-progress-badge green">91%</span>
+                            </div>
+                            <div class="okr-key-results">
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR1: אפס תאונות קשות</span>
+                                        <span class="okr-kr-value">0/0</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill green" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR2: ציון בטיחות ממוצע 95+</span>
+                                        <span class="okr-kr-value">94/95</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill green" style="width: 99%"></div>
+                                    </div>
+                                </div>
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR3: 100% עובדים עם הכשרה עדכנית</span>
+                                        <span class="okr-kr-value">87/100%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill orange" style="width: 87%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="okr-card">
+                        <div class="okr-objective">
+                            <div class="okr-obj-header">
+                                <h3>O3: שיפור שביעות רצון ושימור עובדים</h3>
+                                <span class="okr-progress-badge orange">65%</span>
+                            </div>
+                            <div class="okr-key-results">
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR1: שביעות רצון עובדים 85%+</span>
+                                        <span class="okr-kr-value">78/85%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill orange" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR2: הפחתת תחלופה ל-5%</span>
+                                        <span class="okr-kr-value">6.2/5%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill red" style="width: 55%"></div>
+                                    </div>
+                                </div>
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR3: 90% השתתפות בסקרים</span>
+                                        <span class="okr-kr-value">89/90%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill green" style="width: 99%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Site Level OKRs -->
+                <div class="okr-section">
+                    <div class="okr-level-header">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h2>יעדים ברמת אתר - תל אביב</h2>
+                    </div>
+
+                    <div class="okr-card">
+                        <div class="okr-objective">
+                            <div class="okr-obj-header">
+                                <h3>O1: השלמת שלד עד סוף Q1</h3>
+                                <span class="okr-progress-badge green">85%</span>
+                            </div>
+                            <div class="okr-key-results">
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR1: השלמת יציקות קומות 8-12</span>
+                                        <span class="okr-kr-value">4/5 קומות</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill green" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                                <div class="okr-kr">
+                                    <div class="okr-kr-header">
+                                        <span class="okr-kr-label">KR2: עמידה בתקציב שלד</span>
+                                        <span class="okr-kr-value">94/100%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill green" style="width: 94%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============= SETTINGS PAGE ============= -->
+            <section class="page" id="page-settings">
+                <div class="page-header">
+                    <h1>הגדרות</h1>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-building"></i> פרטי חברה</h3>
+                        </div>
+                        <div class="card-body">
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>שם החברה</label>
+                                    <input type="text" value="חברת בנייה בע&quot;מ" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>ח.פ / ע.מ</label>
+                                    <input type="text" value="51-234567-8" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>כתובת</label>
+                                    <input type="text" value="רחוב הבנאי 15, תל אביב" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>טלפון</label>
+                                    <input type="text" value="03-1234567" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>אימייל</label>
+                                    <input type="email" value="info@construction.co.il" class="form-input">
+                                </div>
+                                <button type="button" class="btn btn-primary">שמור שינויים</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bell"></i> הגדרות התראות</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="settings-toggles">
+                                <div class="toggle-item">
+                                    <div>
+                                        <strong>מפגעי בטיחות</strong>
+                                        <p>קבל התראות מיידיות על דיווחי מפגע</p>
+                                    </div>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <strong>עיכובים בפרויקט</strong>
+                                        <p>קבל התראה כשפרויקט חורג מלוח הזמנים</p>
+                                    </div>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <strong>חריגות תקציב</strong>
+                                        <p>קבל התראה על חריגות תקציביות</p>
+                                    </div>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <strong>משוב עובדים</strong>
+                                        <p>קבל התראות על משוב חדש</p>
+                                    </div>
+                                    <label class="toggle">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <strong>הצעות שיפור</strong>
+                                        <p>קבל התראה על הצעות חדשות</p>
+                                    </div>
+                                    <label class="toggle">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                <div class="toggle-item">
+                                    <div>
+                                        <strong>דוח שבועי</strong>
+                                        <p>קבל דוח שבועי אוטומטי למייל</p>
+                                    </div>
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-users-cog"></i> ניהול משתמשים</h3>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>שם</th>
+                                        <th>תפקיד</th>
+                                        <th>הרשאות</th>
+                                        <th>סטטוס</th>
+                                        <th>פעולות</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>מנהל ראשי</td>
+                                        <td>מנכ"ל</td>
+                                        <td><span class="role-badge admin">אדמין</span></td>
+                                        <td><span class="status-dot active"></span> פעיל</td>
+                                        <td><button class="icon-btn"><i class="fas fa-edit"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>דוד לוי</td>
+                                        <td>מנהל אתר</td>
+                                        <td><span class="role-badge manager">מנהל</span></td>
+                                        <td><span class="status-dot active"></span> פעיל</td>
+                                        <td><button class="icon-btn"><i class="fas fa-edit"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>משה כהן</td>
+                                        <td>מנהל אתר</td>
+                                        <td><span class="role-badge manager">מנהל</span></td>
+                                        <td><span class="status-dot active"></span> פעיל</td>
+                                        <td><button class="icon-btn"><i class="fas fa-edit"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>שרה אברהם</td>
+                                        <td>מנהלת אתר</td>
+                                        <td><span class="role-badge manager">מנהל</span></td>
+                                        <td><span class="status-dot active"></span> פעיל</td>
+                                        <td><button class="icon-btn"><i class="fas fa-edit"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>יעקב רחמים</td>
+                                        <td>מנהל אתר</td>
+                                        <td><span class="role-badge manager">מנהל</span></td>
+                                        <td><span class="status-dot active"></span> פעיל</td>
+                                        <td><button class="icon-btn"><i class="fas fa-edit"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <button class="btn btn-outline" style="margin-top: 16px;">
+                                <i class="fas fa-user-plus"></i> הוסף משתמש
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-palette"></i> התאמה אישית</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>ערכת צבעים</label>
+                                    <div class="theme-options">
+                                        <button class="theme-btn active" data-theme="light">
+                                            <i class="fas fa-sun"></i> בהיר
+                                        </button>
+                                        <button class="theme-btn" data-theme="dark">
+                                            <i class="fas fa-moon"></i> כהה
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>שפה</label>
+                                    <select class="form-input">
+                                        <option selected>עברית</option>
+                                        <option>English</option>
+                                        <option>العربية</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal Template -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">כותרת</h3>
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer" id="modalFooter">
+                <button class="btn btn-outline" id="modalCancel">ביטול</button>
+                <button class="btn btn-primary" id="modalConfirm">אישור</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
